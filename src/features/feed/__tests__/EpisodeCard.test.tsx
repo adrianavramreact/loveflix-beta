@@ -14,6 +14,7 @@ async function renderCard({
   onToggleLike = jest.fn(),
   liked = false,
   active = true,
+  hiddenFromScreenReader = false,
   screenReady = true,
 } = {}) {
   await render(
@@ -25,6 +26,7 @@ async function renderCard({
       liked={liked}
       active={active}
       nearActive
+      hiddenFromScreenReader={hiddenFromScreenReader}
       screenReady={screenReady}
       height={800}
       onUnlock={onUnlock}
@@ -41,6 +43,12 @@ describe('EpisodeCard', () => {
   it('shows the series title', async () => {
     await renderCard();
     expect(screen.getByRole(strings.roles.header, { name: series.title })).toBeTruthy();
+  });
+
+  it('keeps a card above the current one rendered but out of the accessibility tree', async () => {
+    await renderCard({ active: false, hiddenFromScreenReader: true });
+    expect(screen.queryByRole(strings.roles.header, { name: series.title })).toBeNull();
+    expect(screen.getByText(series.title, { includeHiddenElements: true })).toBeTruthy();
   });
 
   it('asks to unlock a locked episode', async () => {

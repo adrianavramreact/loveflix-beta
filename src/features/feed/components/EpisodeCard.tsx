@@ -32,6 +32,7 @@ type Props = {
   liked: boolean;
   active: boolean;
   nearActive: boolean;
+  hiddenFromScreenReader: boolean;
   screenReady: boolean;
   height: number;
   onUnlock: (episodeId: string) => void;
@@ -59,6 +60,7 @@ export function EpisodeCard({
   liked,
   active,
   nearActive,
+  hiddenFromScreenReader,
   screenReady,
   height,
   onUnlock,
@@ -105,7 +107,7 @@ export function EpisodeCard({
   };
 
   return (
-    <View style={[styles.card, { height }]}>
+    <View style={[styles.card, { height }]} aria-hidden={hiddenFromScreenReader}>
       <Image source={episode.thumbnail} style={styles.fill} resizeMode="cover" />
       {!locked && (
         <VideoView player={player} style={styles.fill} contentFit="cover" nativeControls={false} />

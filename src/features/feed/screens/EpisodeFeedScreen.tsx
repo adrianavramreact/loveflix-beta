@@ -117,6 +117,7 @@ export function EpisodeFeedScreen({
             liked={item.liked}
             active={index === activeIndex}
             nearActive={Math.abs(index - activeIndex) <= 1}
+            hiddenFromScreenReader={index < activeIndex}
             screenReady={screenReady}
             height={height}
             onUnlock={onUnlock}
