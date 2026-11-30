@@ -14,6 +14,7 @@ import {
   type UnlockOption,
 } from '@/features/unlock';
 import { getEpisode, getSeries } from '@/shared/data/catalog';
+import { useTransitionEnded } from '@/shared/hooks/useTransitionEnded';
 
 export default function TopupRoute() {
   const { episodeId, option } = useLocalSearchParams<{
@@ -35,6 +36,7 @@ export default function TopupRoute() {
     packs.some((pack) => pack.id === DEFAULT_PACK_ID) ? DEFAULT_PACK_ID : packs[0]?.id,
   );
   const buying = useRef(false);
+  const screenReady = useTransitionEnded();
 
   if (!episode || !series) return null;
 
@@ -70,6 +72,7 @@ export default function TopupRoute() {
       balance={coins}
       packs={packs}
       selectedPack={selectedPack}
+      screenReady={screenReady}
       onSelectPack={setSelectedPackId}
       onBuy={buy}
       onBack={() => router.back()}

@@ -26,6 +26,7 @@ type Props = {
   seriesTitle: string;
   items: FeedItem[];
   initialIndex: number;
+  screenReady: boolean;
   onUnlock: (episodeId: string) => void;
   onToggleLike: (episodeId: string) => void;
   onBack: () => void;
@@ -42,6 +43,7 @@ export function EpisodeFeedScreen({
   seriesTitle,
   items,
   initialIndex,
+  screenReady,
   onUnlock,
   onToggleLike,
   onBack,
@@ -115,6 +117,7 @@ export function EpisodeFeedScreen({
             liked={item.liked}
             active={index === activeIndex}
             nearActive={Math.abs(index - activeIndex) <= 1}
+            screenReady={screenReady}
             height={height}
             onUnlock={onUnlock}
             onToggleLike={onToggleLike}

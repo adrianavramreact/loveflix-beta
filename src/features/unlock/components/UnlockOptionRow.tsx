@@ -20,7 +20,12 @@ export function UnlockOptionRow({ title, detail, price, selected, bestValue, onS
       onPress={onSelect}
       accessibilityRole={strings.roles.radio}
       accessibilityState={{ checked: selected }}
-      accessibilityLabel={strings.unlock.a11y.optionLabel(title, price)}
+      accessibilityLabel={strings.unlock.a11y.optionLabel(
+        title,
+        detail,
+        price,
+        bestValue ? strings.unlock.bestValue : undefined,
+      )}
       accessibilityHint={strings.unlock.a11y.optionHint}
     >
       {bestValue && (

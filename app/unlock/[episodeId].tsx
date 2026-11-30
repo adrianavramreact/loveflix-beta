@@ -11,6 +11,7 @@ import {
   type UnlockOption,
 } from '@/features/unlock';
 import { getEpisode, getSeries } from '@/shared/data/catalog';
+import { useTransitionEnded } from '@/shared/hooks/useTransitionEnded';
 
 export default function UnlockRoute() {
   const { episodeId } = useLocalSearchParams<{ episodeId: string }>();
@@ -21,6 +22,7 @@ export default function UnlockRoute() {
   const unlock = useWallet((state) => state.unlock);
   const [selected, setSelected] = useState<UnlockOption>('season');
   const unlocking = useRef(false);
+  const screenReady = useTransitionEnded();
 
   if (!episode || !series) return null;
 
@@ -51,6 +53,7 @@ export default function UnlockRoute() {
       episodePrice={priceOf('episode', locked.length)}
       seasonPrice={priceOf('season', locked.length)}
       selected={option}
+      screenReady={screenReady}
       onSelect={setSelected}
       onUnlock={unlockSelected}
       onMaybeLater={() => router.back()}

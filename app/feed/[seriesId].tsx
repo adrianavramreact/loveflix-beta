@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { EpisodeFeedScreen, useLikes, useWatchProgress, type FeedItem } from '@/features/feed';
 import { isLocked, useWallet } from '@/features/unlock';
 import { getSeries } from '@/shared/data/catalog';
+import { useTransitionEnded } from '@/shared/hooks/useTransitionEnded';
 
 function openUnlock(episodeId: string) {
   router.push({ pathname: '/unlock/[episodeId]', params: { episodeId } });
@@ -12,6 +13,7 @@ function openUnlock(episodeId: string) {
 export default function EpisodeFeedRoute() {
   const { seriesId } = useLocalSearchParams<{ seriesId: string }>();
   const series = getSeries(seriesId);
+  const screenReady = useTransitionEnded();
 
   const unlockedEpisodeIds = useWallet((state) => state.unlockedEpisodeIds);
   const likedEpisodeIds = useLikes((state) => state.likedEpisodeIds);
@@ -34,6 +36,7 @@ export default function EpisodeFeedRoute() {
       seriesTitle={series?.title ?? ''}
       items={items}
       initialIndex={initialIndex}
+      screenReady={screenReady}
       onUnlock={openUnlock}
       onToggleLike={toggleLike}
       onBack={() => router.back()}

@@ -16,6 +16,7 @@ import type { CoinPack } from '@/features/unlock/domain/pricing';
 import type { UnlockOption } from '@/features/unlock/domain/rules';
 import { GradientText } from '@/shared/components/GradientText';
 import { strings } from '@/shared/constants/strings';
+import { useAccessibilityFocus } from '@/shared/hooks/useAccessibilityFocus';
 import {
   colors,
   fonts,
@@ -42,6 +43,7 @@ type Props = {
   balance: number;
   packs: CoinPack[];
   selectedPack: CoinPack;
+  screenReady: boolean;
   onSelectPack: (packId: string) => void;
   onBuy: () => void;
   onBack: () => void;
@@ -57,10 +59,14 @@ export function TopupScreen({
   balance,
   packs,
   selectedPack,
+  screenReady,
   onSelectPack,
   onBuy,
   onBack,
 }: Props) {
+  const selectedPackRef = useAccessibilityFocus(screenReady);
+  const packHint = strings.topup.a11y.packHint(balance, unlockPrice);
+
   const header = (
     <View style={styles.header}>
       <View style={styles.titleRow}>
@@ -77,7 +83,7 @@ export function TopupScreen({
         </Text>
       </View>
 
-      <View style={styles.episodeCard}>
+      <View style={styles.episodeCard} accessible>
         <Image source={thumbnail} style={styles.thumbnail} resizeMode="cover" />
         <View style={styles.episodeInfo}>
           <Text style={styles.seriesTitle}>{seriesTitle}</Text>
@@ -91,7 +97,7 @@ export function TopupScreen({
         </View>
       </View>
 
-      <View style={styles.balanceCard}>
+      <View style={styles.balanceCard} accessible>
         <Text style={styles.muted}>{strings.topup.yourBalance}</Text>
         <View style={styles.balanceValue}>
           <Ionicons name="flash-outline" size={iconSize.sm} color={colors.primary} />
@@ -111,8 +117,10 @@ export function TopupScreen({
           {packs.map((pack) => (
             <View key={pack.id} style={styles.packCell}>
               <CoinPackCard
+                ref={pack.id === selectedPack.id ? selectedPackRef : undefined}
                 pack={pack}
                 selected={pack.id === selectedPack.id}
+                hint={packHint}
                 onSelect={() => onSelectPack(pack.id)}
               />
             </View>
@@ -129,7 +137,7 @@ export function TopupScreen({
           style={styles.buyPressable}
           onPress={onBuy}
           accessibilityRole={strings.roles.button}
-          accessibilityLabel={strings.topup.buyCoins(selectedPack.coins)}
+          accessibilityLabel={strings.topup.a11y.buy(selectedPack.coins, selectedPack.price)}
         >
           <LinearGradient
             colors={gradients.brand}
