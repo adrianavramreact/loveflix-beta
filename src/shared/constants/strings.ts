@@ -52,7 +52,7 @@ export const strings = {
     episodeTag: (index: number) => `Ep ${index}`,
     duration: (formatted: string) => `${SEPARATOR.trimStart()}${formatted}`,
     shareMessage: (seriesTitle: string, index: number) =>
-      `Watch ${seriesTitle}, episode ${index}, on LoveFlix`,
+      `Watch ${seriesTitle}, episode ${index}, on Micro Drama`,
     a11y: {
       lockedEpisode: (index: number) => `Locked. Unlock Episode ${index}`,
       lockedEpisodeHint: 'Opens the options to unlock it with coins.',
