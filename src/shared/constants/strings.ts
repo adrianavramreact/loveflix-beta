@@ -54,6 +54,8 @@ export const strings = {
     shareMessage: (seriesTitle: string, index: number) =>
       `Watch ${seriesTitle}, episode ${index}, on LoveFlix`,
     a11y: {
+      lockedEpisode: (index: number) => `Locked. Unlock Episode ${index}`,
+      lockedEpisodeHint: 'Opens the options to unlock it with coins.',
       back: 'Back',
       like: 'Like',
       unlike: 'Unlike',
@@ -75,8 +77,13 @@ export const strings = {
     unlockNow: 'Unlock Now',
     maybeLater: 'Maybe Later',
     a11y: {
-      optionLabel: (title: string, price: number) => `${title}, ${price} Coins`,
+      title: (title: string, episodeIndex: number) => `Episode ${episodeIndex} is locked. ${title}`,
+      titleHint: 'Choose an option below, then tap Unlock Now.',
+      optionLabel: (title: string, detail: string, price: number, badge?: string) =>
+        `${title}, ${detail}, ${price} Coins${badge ? `, ${badge}` : ''}`,
       optionHint: 'Then tap Unlock Now below.',
+      unlockNow: (action: string, option: string, price: number) =>
+        `${action}, ${option} for ${price} Coins`,
     },
   },
   topup: {
@@ -95,8 +102,11 @@ export const strings = {
     simulated: 'Purchases are simulated in this prototype. No payment is made.',
     a11y: {
       back: 'Back',
-      packLabel: (coins: number, price: string) => `${coins} coins for ${price}`,
-      packHint: 'Then tap Buy below to pay.',
+      packLabel: (coins: number, bonus: number, price: string, badge?: string) =>
+        `${coins} coins${bonus > 0 ? ` plus ${bonus} bonus` : ''} for ${price}${badge ? `, ${badge}` : ''}`,
+      packHint: (balance: number, price: number) =>
+        `You have ${balance} Coins, unlocking costs ${price} Coins. Tap Buy at the bottom.`,
+      buy: (coins: number, price: string) => `Buy ${coins} Coins for ${price}`,
     },
   },
 };

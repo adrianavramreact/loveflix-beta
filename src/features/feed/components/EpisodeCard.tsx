@@ -6,6 +6,7 @@ import { ActivityIndicator, Image, Pressable, Share, StyleSheet, Text, View } fr
 
 import { strings } from '@/shared/constants/strings';
 import type { Episode } from '@/shared/data/catalog';
+import { useAccessibilityFocus } from '@/shared/hooks/useAccessibilityFocus';
 import {
   colors,
   disabledOpacity,
@@ -31,6 +32,8 @@ type Props = {
   liked: boolean;
   active: boolean;
   nearActive: boolean;
+  hiddenFromScreenReader: boolean;
+  screenReady: boolean;
   height: number;
   onUnlock: (episodeId: string) => void;
   onToggleLike: (episodeId: string) => void;
@@ -57,11 +60,14 @@ export function EpisodeCard({
   liked,
   active,
   nearActive,
+  hiddenFromScreenReader,
+  screenReady,
   height,
   onUnlock,
   onToggleLike,
   onEnded,
 }: Props) {
+  const lockRef = useAccessibilityFocus(screenReady && active && locked);
   const player = useVideoPlayer(locked || !nearActive ? null : episode.video);
   const [status, setStatus] = useState<VideoStatus>('loading');
   const [playing, setPlaying] = useState(false);
@@ -101,7 +107,7 @@ export function EpisodeCard({
   };
 
   return (
-    <View style={[styles.card, { height }]}>
+    <View style={[styles.card, { height }]} aria-hidden={hiddenFromScreenReader}>
       <Image source={episode.thumbnail} style={styles.fill} resizeMode="cover" />
       {!locked && (
         <VideoView player={player} style={styles.fill} contentFit="cover" nativeControls={false} />
@@ -124,10 +130,12 @@ export function EpisodeCard({
 
       {locked && (
         <Pressable
+          ref={lockRef}
           style={styles.lockBox}
           onPress={() => onUnlock(episode.id)}
           accessibilityRole={strings.roles.button}
-          accessibilityLabel={strings.feed.unlockEpisode(episode.index)}
+          accessibilityLabel={strings.feed.a11y.lockedEpisode(episode.index)}
+          accessibilityHint={strings.feed.a11y.lockedEpisodeHint}
         >
           <View style={styles.lockIcon}>
             <View style={[styles.coin, styles.coinBack]}>

@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { UnlockOptionRow } from '@/features/unlock/components/UnlockOptionRow';
 import type { UnlockOption } from '@/features/unlock/domain/rules';
 import { strings } from '@/shared/constants/strings';
+import { useAccessibilityFocus } from '@/shared/hooks/useAccessibilityFocus';
 import {
   colors,
   fonts,
@@ -37,6 +38,7 @@ type Props = {
   episodePrice: number;
   seasonPrice: number;
   selected: UnlockOption;
+  screenReady: boolean;
   onSelect: (option: UnlockOption) => void;
   onUnlock: () => void;
   onMaybeLater: () => void;
@@ -51,16 +53,22 @@ export function ContinueTheRomanceScreen({
   episodePrice,
   seasonPrice,
   selected,
+  screenReady,
   onSelect,
   onUnlock,
   onMaybeLater,
 }: Props) {
+  const titleRef = useAccessibilityFocus(screenReady);
+  const selectedTitle =
+    selected === 'season' ? strings.unlock.seasonOption : strings.unlock.episodeOption;
+  const selectedPrice = selected === 'season' ? seasonPrice : episodePrice;
+
   return (
     <View style={styles.screen}>
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
           <View style={styles.card}>
-            <View style={styles.thumbnail}>
+            <View style={styles.thumbnail} aria-hidden>
               <Image source={thumbnail} style={styles.thumbnailImage} resizeMode="cover" />
               <View style={styles.thumbnailShade}>
                 <View style={styles.lockCircle}>
@@ -70,8 +78,16 @@ export function ContinueTheRomanceScreen({
               </View>
             </View>
 
-            <Text style={styles.episodeLabel}>{strings.unlock.episodeLabel(episodeIndex)}</Text>
-            <Text style={styles.title} accessibilityRole={strings.roles.header}>
+            <Text style={styles.episodeLabel} aria-hidden>
+              {strings.unlock.episodeLabel(episodeIndex)}
+            </Text>
+            <Text
+              ref={titleRef}
+              style={styles.title}
+              accessibilityRole={strings.roles.header}
+              accessibilityLabel={strings.unlock.a11y.title(strings.unlock.title, episodeIndex)}
+              accessibilityHint={strings.unlock.a11y.titleHint}
+            >
               {strings.unlock.title}
             </Text>
             <Text style={styles.subtitle}>{strings.unlock.subtitle}</Text>
@@ -100,7 +116,11 @@ export function ContinueTheRomanceScreen({
               style={styles.unlockButton}
               onPress={onUnlock}
               accessibilityRole={strings.roles.button}
-              accessibilityLabel={strings.unlock.unlockNow}
+              accessibilityLabel={strings.unlock.a11y.unlockNow(
+                strings.unlock.unlockNow,
+                selectedTitle,
+                selectedPrice,
+              )}
             >
               <Ionicons name="lock-closed-outline" size={iconSize.sm} color={colors.onPrimary} />
               <Text style={styles.unlockText}>{strings.unlock.unlockNow}</Text>

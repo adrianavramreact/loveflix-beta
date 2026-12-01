@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import type { Ref } from 'react';
+import { type HostInstance, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { CoinPack } from '@/features/unlock/domain/pricing';
 import { strings } from '@/shared/constants/strings';
@@ -16,21 +17,34 @@ import {
 
 const BANNER_HEIGHT = 24;
 
+const badgeLabels = {
+  popular: strings.topup.popular,
+  bestValue: strings.unlock.bestValue,
+};
+
 type Props = {
+  ref?: Ref<HostInstance>;
   pack: CoinPack;
   selected: boolean;
+  hint: string;
   onSelect: () => void;
 };
 
-export function CoinPackCard({ pack, selected, onSelect }: Props) {
+export function CoinPackCard({ ref, pack, selected, hint, onSelect }: Props) {
   return (
     <Pressable
+      ref={ref}
       style={[styles.card, selected && styles.cardSelected]}
       onPress={onSelect}
       accessibilityRole={strings.roles.radio}
       accessibilityState={{ checked: selected }}
-      accessibilityLabel={strings.topup.a11y.packLabel(pack.coins, pack.price)}
-      accessibilityHint={strings.topup.a11y.packHint}
+      accessibilityLabel={strings.topup.a11y.packLabel(
+        pack.coins,
+        pack.bonus,
+        pack.price,
+        pack.badge && badgeLabels[pack.badge],
+      )}
+      accessibilityHint={hint}
     >
       {pack.badge === 'popular' && (
         <View style={[styles.banner, styles.bannerPopular]}>
