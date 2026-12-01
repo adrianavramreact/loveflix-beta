@@ -29,7 +29,7 @@ export const useWallet = create<WalletState>()(
       addCoins: (amount) => set({ coins: get().coins + amount }),
     }),
     {
-      name: 'loveflix-wallet',
+      name: 'micro-drama-wallet',
       storage: createJSONStorage(() => safeStorage),
     },
   ),

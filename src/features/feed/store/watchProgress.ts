@@ -16,7 +16,7 @@ export const useWatchProgress = create<WatchProgressState>()(
         set({ lastIndexBySeries: { ...get().lastIndexBySeries, [seriesId]: index } }),
     }),
     {
-      name: 'loveflix-watch-progress',
+      name: 'micro-drama-watch-progress',
       storage: createJSONStorage(() => safeStorage),
     },
   ),

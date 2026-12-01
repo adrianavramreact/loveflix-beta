@@ -22,7 +22,7 @@ export const useLikes = create<LikesState>()(
       },
     }),
     {
-      name: 'loveflix-likes',
+      name: 'micro-drama-likes',
       storage: createJSONStorage(() => safeStorage),
     },
   ),
